@@ -10,10 +10,7 @@
     enable = true;
 
     settings = {
-      user = {
-        name = "Matt Dembiczak";
-        email = "matt@dembiczak.net";
-      };
+      user.useConfigOnly = true; # Prefer creating commits through jj config.
       init.defaultBranch = "main";
       credential = {
         "https://github.com".helper = "!${pkgs.gh}/bin/gh auth git-credential";
