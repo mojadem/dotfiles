@@ -3,6 +3,7 @@
 {
   imports = [
     ./programs/fish
+    ./programs/git.nix
     ./programs/jj.nix
     ./programs/kak
     ./programs/pi
@@ -24,7 +25,6 @@
     figlet
     fzf
     gh
-    git
     glow
     gnupg
     hyperfine
