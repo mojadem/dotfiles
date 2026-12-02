@@ -8,6 +8,12 @@
         name = "Matt Dembiczak";
         email = "matt@dembiczak.net";
       };
+      "--scope" = [
+        {
+          "--when".repositories = [ "~/dev/khan" ];
+          user.email = "mattdembiczak@khanacademy.org";
+        }
+      ];
       signing = {
         backend = "ssh";
         behavior = "drop";
