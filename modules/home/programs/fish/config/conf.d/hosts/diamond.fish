@@ -39,6 +39,8 @@ end
 function pi --wraps pi
     set -lx OPENAI_API_KEY (pass show api/openai)
     set -lx ANTHROPIC_API_KEY (pass show api/anthropic)
+    set -lx GOOGLE_CLOUD_PROJECT khan-internal-services
+    set -lx GOOGLE_CLOUD_LOCATION global
 
     command pi $argv
 end
