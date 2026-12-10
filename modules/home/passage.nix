@@ -1,5 +1,14 @@
 { config, pkgs, ... }:
 
+let
+  # TODO: workaround pending https://github.com/NixOS/nixpkgs/pull/604517
+  passage = pkgs.passage.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace Makefile \
+        --replace-fail '$(LIBDIR)/passage/platform.sh' '$(LIBDIR)/password-store/platform.sh'
+    '';
+  });
+in
 {
   imports = [ ./current-yk.nix ];
 
@@ -8,7 +17,7 @@
 
     (pkgs.symlinkJoin {
       name = "passage";
-      paths = [ pkgs.passage ];
+      paths = [ passage ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/passage \
