@@ -27,7 +27,6 @@
     fzf
     gh
     glow
-    gnupg
     hyperfine
     jq
     just
@@ -61,21 +60,6 @@
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
-  };
-
-  programs.gpg.enable = true;
-  services.gpg-agent = {
-    enable = true;
-    pinentry.package = pkgs.pinentry-curses;
-    defaultCacheTtl = 86400;
-    maxCacheTtl = 86400;
-  };
-
-  programs.password-store = {
-    enable = true;
-    settings = {
-      PASSWORD_STORE_DIR = "${config.xdg.dataHome}/pass";
-    };
   };
 
   xdg.enable = true;
