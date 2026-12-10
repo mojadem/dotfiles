@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   imports = [ ./programs/aerc.nix ];
@@ -18,10 +18,6 @@
       port = 465;
     };
 
-    passwordCommand = "pass show email/personal";
+    passwordCommand = "passage show login/migadu.com/matt@dembiczak.net";
   };
-
-  home.packages = with pkgs; [
-    pass
-  ];
 }
