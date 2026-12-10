@@ -1,6 +1,8 @@
 { config, ... }:
 
 {
+  imports = [ ../../current-yk.nix ];
+
   programs.fish = {
     enable = true;
     shellInit = builtins.readFile ./config/config.fish;

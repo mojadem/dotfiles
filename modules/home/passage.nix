@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  imports = [ ./current-yk.nix ];
+
   home.packages = [
     pkgs.age-plugin-yubikey
 
@@ -13,7 +15,7 @@
           --set PASSAGE_DIR "${config.xdg.dataHome}/passage" \
           --set PASSAGE_RECIPIENTS_FILE "${config.xdg.configHome}/passage/recipients" \
           --run '
-            yk="$(${pkgs.fish}/bin/fish -c current-yk)" || exit
+            yk="$(current-yk)" || exit
             export PASSAGE_IDENTITIES_FILE="${config.xdg.configHome}/passage/identities-$yk"
           '
       '';
