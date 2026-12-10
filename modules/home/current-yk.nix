@@ -3,7 +3,12 @@
 {
   home.packages = [
     (pkgs.writeShellScriptBin "current-yk" ''
-      serial="$(${pkgs.yubikey-manager}/bin/ykman list --serials)" || {
+      set -o pipefail
+      serial="$(
+        ${pkgs.age-plugin-yubikey}/bin/age-plugin-yubikey --identity 2>/dev/null |
+          ${pkgs.gawk}/bin/awk '/Serial:/ { gsub(/,/, "", $3); print $3 }' |
+          ${pkgs.coreutils}/bin/sort -u
+      )" || {
         echo 'current-yk: failed to list YubiKeys' >&2
         exit 1
       }
