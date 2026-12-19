@@ -54,3 +54,8 @@ sync-pi-deps:
         "@earendil-works/pi-coding-agent@$version" \
         "@earendil-works/pi-tui@$version" \
         --no-package-lock --ignore-scripts --no-audit --no-fund
+
+sync-glide-types:
+    src="${XDG_CONFIG_HOME:-$HOME/.config}/glide/glide.d.ts" && \
+    test -f "$src" && \
+    ln -sf "$src" modules/home/programs/glide/config/glide.d.ts
