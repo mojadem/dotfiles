@@ -5,5 +5,5 @@ function clone
     end
 
     set slug (string lower $argv)
-    git clone git@github.com:$slug.git ~/dev/$slug
+    jj git clone git@github.com:$slug.git ~/dev/$slug
 end
