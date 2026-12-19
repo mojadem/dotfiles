@@ -8,6 +8,7 @@
     ./programs/jj.nix
     ./programs/kak
     ./programs/pi
+    ./programs/ssh.nix
     ./programs/tmux
   ];
 
