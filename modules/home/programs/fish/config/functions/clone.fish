@@ -1,9 +1,9 @@
 function clone
-    if not string match -qr '^[^/]+/[^/]+$' $argv
+    if not set -q argv[1]; or not string match -qr '^[^/]+/[^/]+$' -- $argv[1]
         echo "expected format 'owner/repo'"
         return 1
     end
 
-    set slug (string lower $argv)
-    jj git clone git@github.com:$slug.git ~/dev/$slug
+    set -l slug (string lower -- $argv[1])
+    jj git clone $argv[2..] git@github.com:$slug.git ~/dev/$slug
 end
