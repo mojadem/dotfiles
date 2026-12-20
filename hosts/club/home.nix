@@ -15,6 +15,7 @@
 
   home.packages = with pkgs; [
     ente-desktop
+    prismlauncher
   ];
 
   home.pointerCursor = {
